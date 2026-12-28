@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>知识地图</title>
+<style>__MAP_STYLE__</style></head><body>
+<header id="mast">
+<div class="mastInner">
+ <a class="brand" href="#/" aria-label="抖音：牛蛋Ai，回到知识地图">
+  <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+   <defs><linearGradient id="warm" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ec4899"/><stop offset=".55" stop-color="#ff5656"/><stop offset="1" stop-color="#ff9c33"/></linearGradient></defs>
+   <g fill="url(#warm)" transform="rotate(-13 18 18)"><rect x="2" y="12" width="8.5" height="18" rx="4.25"/><rect x="13.5" y="3" width="8.5" height="30" rx="4.25"/><rect x="25" y="7" width="8.5" height="18" rx="4.25"/></g>
+  </svg>抖音：牛蛋Ai
+ </a>
+ <nav id="modes" aria-label="学习模块">
+  <a data-view="map" href="#/" data-icon="network">知识地图</a>
+  <a data-view="catalog" href="#/catalog" data-icon="book">全部课程</a>
+  <a data-view="graph" href="#/graph" data-icon="orbit">知识联系</a>
+  <a data-view="guide" href="#/guide" data-icon="route">学习计划</a>
+ </nav>
+ <div class="topActions">
+ <div id="searchBox"><button class="iconBtn" id="searchBtn" aria-label="搜索课程" data-icon="search"></button><input id="search" type="search" placeholder="搜课程" autocomplete="off" aria-label="搜索全部课程" aria-controls="results"><kbd>/</kbd><div hidden id="results"></div></div>
+ <button id="indexBtn" hidden class="iconBtn" aria-haspopup="dialog" data-icon="outline" title="打开分级目录" aria-label="打开分级目录">选课</button>
+ </div>
+</div>
+</header>
+<main id="atlas" class="wrap">
+ <div class="titleBlock homeTitle">
+  <h1 id="subject"></h1><span id="summary"></span>
+  <div id="courseProgress" aria-label="学习进度"></div>
+ </div>
+ <div class="dashboard">
+  <section class="mapPane" aria-label="可交互思维导图">
+   <div class="mapTop">
+    <label class="filter" data-icon="layers"><select id="chapter" aria-label="选择章节，聚焦对应课程"><option value="">全部章节</option></select></label>
+    <div class="levels" role="group" aria-label="导图展开层级">
+     <button id="fold" title="只看章节">看章节</button>
+     <button id="level2" title="展开到专题">看专题</button>
+     <button id="expand" title="展开全部知识点">全展开</button>
+    </div>
+    <button data-icon="expand" class="iconBtn" id="full" aria-pressed="false" aria-label="放大画布" title="放大画布"></button>
+    <div class="hint" data-icon="pointer"><span>点名称上课</span><i></i><span>点 + 看下一级</span></div>
+   </div>
+   <div id="canvas" tabindex="0" aria-label="点击名称进入课程，点加减号展开或收起。拖动平移，按住 Ctrl 滚动缩放，方向键移动。">
+     <div id="world"><svg id="wires" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg><div id="points"></div></div>
+     <nav id="tree" hidden aria-label="按章节展开课程"></nav>
+   </div>
+   <div id="bottom">
+    <div id="tools">
+     <button class="iconBtn" data-icon="minus" aria-label="缩小" id="minus"></button>
+     <input id="zoomRange" class="zoomRange" type="range" min="4" max="500" value="100" aria-label="导图缩放比例">
+     <button class="iconBtn" data-icon="plus" aria-label="放大" id="plus"></button>
+     <button id="zoom" title="回到原始比例">100%</button>
+     <button data-icon="fit" class="iconBtn" id="fit" title="全图居中" aria-label="全图居中"></button>
+    </div>
+   </div>
+  </section>
+  <aside id="studySide" aria-label="学习看板"></aside>
+ </div>
+</main>
+<main id="lesson" class="wrap" hidden></main>
+<main id="relations" class="wrap" hidden aria-label="知识关系图"></main>
+<dialog id="index" aria-labelledby="indexTitle">
+ <div class="indexHead"><div><h2 id="indexTitle">分级目录</h2><small id="indexCount"></small></div><button id="indexClose" class="iconBtn" aria-label="关闭目录" autofocus>×</button></div>
+ <nav id="outline" aria-label="全课程目录"></nav>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请在浏览器中启用 JavaScript，或打开配套的 Markdown 学习稿。</noscript>
+<script id="map-data" type="application/json">__MAP_JSON__</script>
+<script>__MAP_SCRIPT__</script></body></html>
